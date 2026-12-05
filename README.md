@@ -88,8 +88,7 @@ cd ~/IsaacSim/_build/linux-x86_64/release/
 | Task success (27 simulated scenarios) | 55.6% (RL 44.4%, rule-based 33.3%) | whether structured control improves task completion in the tested setup |
 | Physical inference accuracy (fragile objects) | 66.7% (6 of 9 runs) | whether inferred object properties match expected physical reasoning |
 | Safety margin | 1.6 (baselines 0.7 / 0.8) | conservative control parameter buffer |
-| JSON parse rate | 87.2% → 100% | output is machine-parseable |
-| Required-field completion | 31.5% → 100% | required control fields are present |
+| JSON validity (30-command evaluation set) | 30/30 (100%) for both base and fine-tuned | output is machine-parseable |
 | Implicit material inference (4 test cases) | 57.1% → 71.4% (+14.3 pp) | whether unstated material is inferred |
 
 ## Demo / Screenshots
