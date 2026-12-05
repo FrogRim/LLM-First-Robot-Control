@@ -85,11 +85,10 @@ cd ~/IsaacSim/_build/linux-x86_64/release/
 
 | Metric | Result | What it checks |
 | --- | ---: | --- |
-| Task success (27 simulated scenarios) | 55.6% (RL 44.4%, rule-based 33.3%) | whether structured control improves task completion in the tested setup |
-| Physical inference accuracy (fragile objects) | 66.7% (6 of 9 runs) | whether inferred object properties match expected physical reasoning |
-| Safety margin | 1.6 (baselines 0.7 / 0.8) | conservative control parameter buffer |
-| JSON validity (30-command evaluation set) | 30/30 (100%) for both base and fine-tuned | output is machine-parseable |
-| Implicit material inference (4 test cases) | 57.1% → 71.4% (+14.3 pp) | whether unstated material is inferred |
+| Task success | quick test (3 scenarios x 3 runs per method, simulation disabled): LLM-First 5/9 (55.6%), RL 4/9 (44.4%), Rule 3/9 (33.3%) | whether structured control improves task completion in the tested setup (`quick_test_results/comparison_results_20251106_011108.json`, `99ea36f`) |
+| Physical-property reasoning | LLM-First 2/3 vs RL 1/3, Rule 1/3 | scenario success in the same quick test (`quick_test_results/comparison_results_20251106_011108.json`, `99ea36f`) |
+| Safety margin (glass-cup command, one example) | LLM 1.6 vs Rule 0.7 / RL 0.8 | one command in the same quick test, not a summary metric (`quick_test_results/comparison_results_20251106_011108.json`, `99ea36f`) |
+| JSON validity (30-command evaluation set) | 30/30 (100%) for both base and fine-tuned | output is machine-parseable (`base_model_30_results.json`, `finetuned_model_30_results.json`, `99ea36f`) |
 
 ## Demo / Screenshots
 
@@ -101,7 +100,7 @@ cd ~/IsaacSim/_build/linux-x86_64/release/
 - DROID-derived instruction/control mapping quality constrains model quality.
 - The success rate is useful as a comparison signal, not a final robotics benchmark.
 - Sim-to-real transfer remains future work.
-- Several metrics come from small samples (9 runs, 4 cases); they are reported with sample sizes and not claimed as significant.
+- Several metrics come from small samples (9 runs per method, simulation disabled); they are reported with sample sizes and not claimed as significant.
 
 ## Notes
 
