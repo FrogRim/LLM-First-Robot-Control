@@ -1,8 +1,8 @@
 # LLM-First Robot Control
 
-자연어 명령에서 물리 속성을 추론하고 로봇 제어 파라미터로 변환하는 LLM-first 로봇 제어 연구 프로젝트입니다.
+졸업논문 프로젝트(2025.09 – 2026.02) 「LLM-First 아키텍처 기반 자연어 명령의 물리 속성 추출 및 로봇 제어 시스템」의 저장소입니다. LLM 출력을 JSON control contract로 제한하고, 같은 시뮬레이션 환경에서 규칙 기반·RL baseline과 비교 평가했습니다.
 
-> Portfolio position: robotics + LLM reasoning, structured control output, simulation-based validation.
+> Portfolio position: output contract and comparative evaluation (baseline comparison, failure categorization, schema compliance).
 
 ## Why This Problem
 
@@ -27,6 +27,7 @@ flowchart LR
 - 물리 속성 추론 및 affordance 평가 모듈
 - Genesis 기반 비교 실험과 Isaac Sim demo path
 - 로봇 제어 파라미터를 `grip_force`, `lift_speed`, `density`, `friction` 등으로 매핑
+- 실패 사례를 과도한 보수성·재질 중의성 유형으로 분류·분석
 
 ## My Role
 
@@ -84,12 +85,12 @@ cd ~/IsaacSim/_build/linux-x86_64/release/
 
 | Metric | Result | What it checks |
 | --- | ---: | --- |
-| Proposed-method task success | 55.6% | whether structured control improves task completion in the tested setup |
-| Physical inference accuracy | 66.7% | whether inferred object properties match expected physical reasoning |
-| Safety margin | 1.6 | conservative control parameter buffer |
-| JSON parsing compliance | 100% | output is machine-parseable |
-| Required-field compliance | 100% | required control fields are present |
-| Numeric-range compliance | 100% | generated values stay inside allowed ranges |
+| Task success (27 simulated scenarios) | 55.6% (RL 44.4%, rule-based 33.3%) | whether structured control improves task completion in the tested setup |
+| Physical inference accuracy (fragile objects) | 66.7% (6 of 9 runs) | whether inferred object properties match expected physical reasoning |
+| Safety margin | 1.6 (baselines 0.7 / 0.8) | conservative control parameter buffer |
+| JSON parse rate | 87.2% → 100% | output is machine-parseable |
+| Required-field completion | 31.5% → 100% | required control fields are present |
+| Implicit material inference (4 test cases) | 57.1% → 71.4% (+14.3 pp) | whether unstated material is inferred |
 
 ## Demo / Screenshots
 
@@ -101,6 +102,7 @@ cd ~/IsaacSim/_build/linux-x86_64/release/
 - DROID-derived instruction/control mapping quality constrains model quality.
 - The success rate is useful as a comparison signal, not a final robotics benchmark.
 - Sim-to-real transfer remains future work.
+- Several metrics come from small samples (9 runs, 4 cases); they are reported with sample sizes and not claimed as significant.
 
 ## Notes
 
